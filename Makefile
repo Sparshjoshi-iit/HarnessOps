@@ -7,7 +7,7 @@ else
     BIN := $(VENV)/bin
 endif
 
-.PHONY: setup lint typecheck test check reproduce
+.PHONY: setup lint typecheck test check reproduce run-e1
 
 setup: $(VENV)
 	$(BIN)/python -m pip install --upgrade pip
@@ -27,5 +27,8 @@ test:
 
 check: lint typecheck test
 
+run-e1:
+	$(BIN)/python -m harnessops.experiments.e1 run
+
 reproduce:
-	$(error reproduce is not implemented yet: one-command table regeneration is stubbed for a later milestone)
+	$(BIN)/python -m harnessops.experiments.reproduce $(TARGET)

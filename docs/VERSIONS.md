@@ -27,6 +27,8 @@ Resolved from `make setup` on 2026-12-09. Declared ranges live in `pyproject.tom
 | pre-commit | 4.7.0 | MIT | dev |
 | httpx | 0.29.0 | BSD-3-Clause | dev (FastAPI TestClient) |
 | hypothesis | 6.170.35 | MPL-2.0 | dev (property tests) |
+| scipy | 1.18.1 | BSD-3-Clause | dev (exact binomial CIs) |
+| numpy | 2.5.5 | BSD-3-Clause | runtime (via scipy) |
 
 ## Deviations
 

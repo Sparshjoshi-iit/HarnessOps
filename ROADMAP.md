@@ -27,7 +27,7 @@ A status may only change once it is proven by a command and its captured output.
 
 | # | Experiment | Status | Proving command | Output |
 |---|---|---|---|---|
-| E1 | Chaos (kill, delay, duplicate, drop across recovery strategies) | not started | — | — |
+| E1 | Chaos (kill, delay, duplicate, drop across recovery strategies) | partial | `make reproduce TARGET=E1` | regenerated `docs/results/E1.md` from 1512 saved runs (scripted model; S4 excluded; real-LLM confirmation not run) |
 | E2 | Regression power (detection power and false alarms vs trial count) | not started | — | — |
 | E3 | Transfer (harness tuned on A run on B; component ablation) | not started | — | — |
 | E4 | Evolution (human vs optimizer vs random edits under equal budget) | not started | — | — |
