@@ -2,48 +2,53 @@
 
 ## Current state
 
-M0-C through M7 are complete. E1–E6 have each been run once per their frozen preregistrations.
+M0-C through **M8** are complete. E1–E6 have each been run once per their frozen preregistrations;
+every results table regenerates from saved runs.
 
 - M0-C: ADR-001..009; ADR-001 measured Temporal vs a Postgres lease loop; ADR-009 checked AgentLedger/Lynx.
-- M1-A: mock ERP/AP + IAM, seeded world, verifiers, append-only effect oracle, three provider-contract modes.
-- M1-B: seeded fault injector; schedule = f(seed, run_id, call_index).
-- M2-A: Postgres lease engine (runs/steps/leases/fencing, retry, resume); S1/S2; crash simulator + Hypothesis; zombie test.
-- M2-B: S3 ledger (`INTENT`/`APPLIED`/`UNKNOWN`), stable key, reconciler, revalidation; `none` ends `UNKNOWN`.
-- M2-C: E1 runner, 1512 saved runs, exact CIs, `make reproduce TARGET=E1`.
-- M3: `harnessops/gateway/*` (cache, budgets, rate limit, circuit breaker, fallback, priced table); OTel GenAI spans; trace export; compose validated.
-- M4: `harnessops/evals/*` (pass@1/pass^k, bootstrap, McNemar, Holm, ICC, required trials, deterministic report, judge kappa/bias); E2.
-- M5: `harnessops/release/*` (gate, drift, shadow, canary rollback); three bad harnesses; `make demo-gate`; CI `release-gate`.
-- M6: `harnessops/optimizer/*` (scripted harness model, split-isolated proposer, optimizer/random, DB-role isolation); E3/E4.
-- M7: `harnessops/tenancy/*` (Postgres RLS store, tenant cache, tenant API); per-tenant gateway budgets + tenant trace attr; `harnessops/experiments/{e5,e6}.py`; Terraform plan-only; runbooks; SLOs.
+- M1-A/B: mock ERP/AP + IAM with verifiers + effect oracle + provider contracts; seeded fault injector.
+- M2-A/B/C: Postgres lease engine (S1/S2) + S3 ledger; E1 runner (1512 saved runs, exact CIs).
+- M3: gateway (cache/budgets/ratelimit/circuit/fallback/pricing) + OTel GenAI spans + trace export; compose validated.
+- M4: eval service (pass@1/pass^k/bootstrap/McNemar/Holm/ICC/required trials/judge) + E2 (4000 decisions).
+- M5: release controller (gate/drift/shadow/canary rollback) + 3 bad harnesses + `make demo-gate` + CI `release-gate`.
+- M6: scripted optimizer (split-isolated proposer, per-edit predictions, DB-role isolation) + E3/E4.
+- M7: tenancy (Postgres RLS, tenant cache/API/budgets/traces) + E5 cost frontier + E6 load; Terraform plan-only; runbooks; SLOs.
+- M8: `README.md`, `docs/architecture.md`, `docs/threat-model.md`, `docs/results/REPORT.md`, `docs/postmortems/` (3), `docs/demo.md`, `docs/audit.md`; `make reproduce` regenerates all E1–E6 from saved runs; a fresh clone passed `make setup && make reproduce`.
 - Build: fastapi, uvicorn, psycopg[binary], httpx, hypothesis, scipy, numpy, opentelemetry-sdk.
 
-### Experiment headlines (real, scripted/simulated unless noted)
+### Experiment headlines (real, scripted/simulated)
 
 - E1: S1/S2 duplicate 50%, S3 0% (CI upper 2.17%); unauthorized retries S1/S2 100%, S3 0%.
-- E2: power 12%→100% by size/severity; A/A false alarms 1–3%; ICC 0.159; required trials match the plan.
-- E3: held-out advantage 0.162 on model-a, retained 80% on model-b; ablation shows only `tools` mattered (heuristic).
-- E4: optimizer 0.162 vs random 0.118 held-out gain; gap 0; prediction hit 100%.
-- E5: Pareto = cache, deterministic_controls, single_large; $/success 8.6e-5 … 9.5e-3.
-- E6: in-process ASGI throughput 64→1233 req/s; p95 rises from 16 ms (c=1) to 47 ms (c=50) on this machine.
-- Tenancy: RLS isolates rows; cross-tenant insert rejected; tenant-scoped cache/API/budgets/traces; 6 tests pass.
+- E2: power 12%→100%; A/A false alarms 1–3%; ICC 0.159; required trials match the plan.
+- E3: held-out advantage 0.162 on model-a, retained 80% on model-b; ablation: only `tools` mattered.
+- E4: optimizer 0.162 vs random 0.118 held-out gain; gap 0; prediction hit 100% (after fixing the proposer; see postmortem 001).
+- E5: Pareto = cache, deterministic_controls, single_large.
+- E6: 64→1233 req/s; p95 16→47 ms (this machine).
+- Tenancy: RLS isolates rows; cross-tenant insert rejected; tenant cache/API/budgets/traces isolated.
 
 ## Next step
 
-M8 per `PROMPTS.md`: README (numbers link to saved run ids), architecture, STRIDE threat model, results report, >=3 postmortems, final RELATED_WORK, demo outline; audit Definition of Done; ensure a fresh clone passes `make setup && make reproduce`.
+The build plan is complete through M8. Remaining follow-ups (not done, explicitly): apply the
+`RELATED_WORK.md` §4 changes to `plan.md`; real-LLM confirmation for E1; external benchmark baselines;
+per-tenant secrets store and cost reports (O12); run `terraform plan` / Docker Compose / Locust-k6;
+record the demo video. See `docs/audit.md`.
 
 ## Open risks
 
-- O12 is partial: Postgres RLS/cache/budgets/traces are tested, but a per-tenant **secrets store** and **per-tenant cost reports** are not implemented.
-- O13 is partial: compose validated but not run; Terraform is plan-only and `terraform plan` was **not run** (Terraform not installed); E6 uses an in-process ASGI harness, not Locust/k6; **fresh-clone deploy not run**.
-- E3/E4 use a scripted harness model; E5/E6 scripted; E6 timing measured once.
-- E2 external benchmark not run; E1 real-LLM + S4 not run; O8 spans/trace-export only.
+- All experiments are scripted/simulated; no real provider calls or spend. E1 real-LLM + S4 and external
+  benchmarks are not run.
+- O12 partial: per-tenant **secrets store** and **cost reports** not implemented.
+- O13 partial: compose validated but not run; Terraform plan-only and `terraform plan` not run; E6 is an
+  in-process ASGI harness, not Locust/k6. Fresh clone **verified**.
+- O8 spans + trace export only (no dashboards/Collector runtime/trace replay).
 - Postgres tests need WSL Postgres (`localhost:5432`); CI has no PG service.
 - Local Python 3.13.3 vs pinned 3.12 (CI 3.12).
 
 ## Exact commands
 
 - `make setup && make lint && make typecheck && make test`
-- `make run-e1..e6` and `make reproduce TARGET=E1|E2|E3|E4|E5|E6`
+- `make reproduce` (all E1–E6) or `make reproduce TARGET=E1|…|E6`
+- `make run-e1 .. make run-e6`
 - `make demo-gate`, `make gate`, `make gate CANDIDATE=prompt-regression`
 - `python -m harnessops.gateway.trace_export`
 - `docker compose -f infra/docker-compose.yml config`

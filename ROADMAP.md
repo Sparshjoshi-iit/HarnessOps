@@ -20,8 +20,8 @@ A status may only change once it is proven by a command and its captured output.
 | O10 | Release controller (CI gate, shadow, canary, rollback, drift alerts) | working | `make demo-gate` | 3/3 bad harnesses blocked (prompt/model/schema), 0% false block; CI job `make gate` (scripted harnesses) |
 | O11 | Harness optimizer (trace-driven edits with per-edit predictions; held-out isolation) | working | `pytest tests/m6` | 6 passed (scripted proposer, per-edit predictions verified, split isolation + DB-role access-denied test) |
 | O12 | Multi-tenancy (data, secrets, budgets, policies isolation; per-tenant reports) | partial | `pytest tests/m7` | 6 passed (Postgres RLS, tenant cache, API, budgets, traces); per-tenant secrets store and cost reports pending |
-| O13 | Cloud and operations (Docker Compose, CI, IaC, load tests, SLOs, runbooks) | partial | `make reproduce TARGET=E6` | compose validated, Terraform plan-only, SLOs/runbooks, E6 load table; fresh-clone deploy not run |
-| O14 | Documentation (ADRs, architecture, threat model, results, postmortems, demo) | not started | — | — |
+| O13 | Cloud and operations (Docker Compose, CI, IaC, load tests, SLOs, runbooks) | partial | `make reproduce TARGET=E6` | compose validated, Terraform plan-only, SLOs/runbooks, E6 load table; fresh-clone deploy verified (make setup && make reproduce); terraform plan not run |
+| O14 | Documentation (ADRs, architecture, threat model, results, postmortems, demo) | working | `make reproduce` | README, architecture, STRIDE threat model, REPORT, 3 postmortems, demo outline, DoD audit; fresh clone passed `make setup && make reproduce` |
 
 ## Experiments
 

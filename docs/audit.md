@@ -31,8 +31,7 @@ Audit against `HARNESSOPS_SPEC.md` "Definition of done", plus a number audit.
 - External benchmark baselines (E2/E4): **not run** (licence/local-run check pending).
 - O8 dashboards, Collector wiring, trace replay: **not built** (spans + trace export only).
 - O12 per-tenant secrets store and cost reports: **not built**.
-- O13 fresh-clone deploy: **not run** in this environment; Terraform is plan-only and `terraform plan`
-  was **not run** (Terraform not installed). E6 is an in-process ASGI harness, not Locust/k6.
+- O13 fresh-clone deploy: **verified locally** (git clone → `make setup` → `make reproduce` regenerated E1–E6). Terraform is plan-only and `terraform plan` was **not run** (Terraform not installed). E6 is an in-process ASGI harness, not Locust/k6.
 - Hash-chained audit table and prompt-injection policy engine: **not built**.
 
 ## Weakened/skipped tests?
