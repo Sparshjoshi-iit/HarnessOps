@@ -1,0 +1,35 @@
+# Roadmap
+
+Status legend: `working` | `partial` | `not started`.
+
+A status may only change once it is proven by a command and its captured output.
+
+## Objectives
+
+| # | Objective | Status | Proving command | Output |
+|---|---|---|---|---|
+| O1 | Mock enterprise world (ERP/AP, CRM, ticketing, email, IAM) with seeded data and verifiers | not started | — | — |
+| O2 | Fault injector (latency, 429/500, duplicate webhooks, partial writes, schema drift, worker kill) | not started | — | — |
+| O3 | Workflow library (>=30 workflows, hidden variants, frozen search/selection/held-out/test splits) | not started | — | — |
+| O4 | Harness registry (versioned prompts/tools/policies/memory/middleware/model with hashes and lineage) | not started | — | — |
+| O5 | Durable execution (Temporal or lease engine; leases, fencing, retries, cancellation) — reference implementation | not started | — | — |
+| O6 | Side-effect ledger (idempotency keys, intent-then-effect, unknown-outcome, reconciliation) | not started | — | — |
+| O7 | Model gateway (OpenAI-compatible router, fallback, caching, budgets, rate limits, circuit breaking) | not started | — | — |
+| O8 | Observability (OTel GenAI spans, dashboards, trace replay) | not started | — | — |
+| O9 | Evaluation service (offline suites, repeated trials, pass^k, bootstrap, paired comparisons, judge calibration) | not started | — | — |
+| O10 | Release controller (CI gate, shadow, canary, rollback, drift alerts) | not started | — | — |
+| O11 | Harness optimizer (trace-driven edits with per-edit predictions; held-out isolation) | not started | — | — |
+| O12 | Multi-tenancy (data, secrets, budgets, policies isolation; per-tenant reports) | not started | — | — |
+| O13 | Cloud and operations (Docker Compose, CI, IaC, load tests, SLOs, runbooks) | not started | — | — |
+| O14 | Documentation (ADRs, architecture, threat model, results, postmortems, demo) | not started | — | — |
+
+## Experiments
+
+| # | Experiment | Status | Proving command | Output |
+|---|---|---|---|---|
+| E1 | Chaos (kill, delay, duplicate, drop across recovery strategies) | not started | — | — |
+| E2 | Regression power (detection power and false alarms vs trial count) | not started | — | — |
+| E3 | Transfer (harness tuned on A run on B; component ablation) | not started | — | — |
+| E4 | Evolution (human vs optimizer vs random edits under equal budget) | not started | — | — |
+| E5 | Cost frontier (routing/cascade/cache/code-style/deterministic controls) | not started | — | — |
+| E6 | Load (concurrent tenants, queue depth, bottleneck) | not started | — | — |
