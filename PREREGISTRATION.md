@@ -1,6 +1,6 @@
 # Preregistration
 
-Status: E1 frozen (v1) tagged `e1-prereg-v1`; E2 frozen (v1) tagged `e2-prereg-v1`; E3/E4 frozen (v1) tagged `e3e4-prereg-v1`; E5–E6 pending. Later deviations are logged with dates.
+Status: E1 (`e1-prereg-v1`), E2 (`e2-prereg-v1`), E3/E4 (`e3e4-prereg-v1`) and E5/E6 (`e56-prereg-v1`) are frozen. Later deviations are logged with dates.
 
 ## Hypotheses
 
@@ -49,6 +49,13 @@ Status: E1 frozen (v1) tagged `e1-prereg-v1`; E2 frozen (v1) tagged `e2-prereg-v
 - E3: tune on model-a, run unchanged on model-b (advantage retained), retune on model-b (cost), and component ablation (revert prompt/tools/middleware/memory one at a time; loss on a and b). 3 optimizer seeds.
 - Determinism and reproduction: results saved to `docs/results/E3-runs.json` / `E4-runs.json`; `make reproduce TARGET=E3|E4` regenerates the tables.
 - No paid LLM is used; all arms are scripted.
+
+### E5/E6 — frozen design (v1, 2026-12-09)
+
+- E5 configurations: single_small, single_large, cascade, router, cache, code_style_tool, deterministic_controls. Success, tokens and tool cost per configuration are scripted (no LLM, no paid calls). Metrics: dollars and tokens per successful task per model; Pareto frontier over (cost per successful task, success).
+- E6: in-process ASGI load harness with a fixed 5 ms mock-model latency; concurrency {1, 5, 20, 50}, 200 requests each; report throughput and p50/p95 latency for this machine. Locust/k6 are not installed; the Python async harness is the substitute, recorded as a deviation from the literal milestone text.
+- Determinism: E5 is fully scripted; E6 timing is measured once and saved. `make reproduce TARGET=E5|E6` regenerates the tables from saved runs (byte-identical).
+- Terraform is plan-only (files provided); no cloud resources are created and nothing is applied.
 
 ## Primary metrics
 
