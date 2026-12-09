@@ -8,11 +8,11 @@ A status may only change once it is proven by a command and its captured output.
 
 | # | Objective | Status | Proving command | Output |
 |---|---|---|---|---|
-| O1 | Mock enterprise world (ERP/AP, CRM, ticketing, email, IAM) with seeded data and verifiers | not started | — | — |
-| O2 | Fault injector (latency, 429/500, duplicate webhooks, partial writes, schema drift, worker kill) | not started | — | — |
+| O1 | Mock enterprise world (ERP/AP, CRM, ticketing, email, IAM) with seeded data and verifiers | partial | `pytest tests/world` | 11 passed (ERP/AP + IAM only; CRM/ticketing/email and durable oracle pending) |
+| O2 | Fault injector (latency, 429/500, duplicate webhooks, partial writes, schema drift, worker kill) | partial | `pytest tests/faults` | 9 passed |
 | O3 | Workflow library (>=30 workflows, hidden variants, frozen search/selection/held-out/test splits) | not started | — | — |
 | O4 | Harness registry (versioned prompts/tools/policies/memory/middleware/model with hashes and lineage) | not started | — | — |
-| O5 | Durable execution (Temporal or lease engine; leases, fencing, retries, cancellation) — reference implementation | not started | — | — |
+| O5 | Durable execution (Temporal or lease engine; leases, fencing, retries, cancellation) — reference implementation | partial | `pytest tests/exec` | 9 passed (leases/fencing/retry/resume; cancellation pending) |
 | O6 | Side-effect ledger (idempotency keys, intent-then-effect, unknown-outcome, reconciliation) | not started | — | — |
 | O7 | Model gateway (OpenAI-compatible router, fallback, caching, budgets, rate limits, circuit breaking) | not started | — | — |
 | O8 | Observability (OTel GenAI spans, dashboards, trace replay) | not started | — | — |
