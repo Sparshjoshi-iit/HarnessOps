@@ -1,0 +1,9 @@
+# M5 release-gate demo
+
+good: PASS (-)
+prompt-regression: BLOCKED (success regression (mean drop 0.235, p=2.448e-37))
+weaker-model: BLOCKED (model drift (model-a -> model-b); success regression (mean drop 0.161, p=1.465e-22))
+schema-break: BLOCKED (schema drift (sha-A -> sha-B); success regression (mean drop 0.297, p=1.344e-49))
+
+block rate (bad harnesses): 100%
+false-block rate (good harness): 0%

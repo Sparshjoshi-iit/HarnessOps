@@ -17,7 +17,7 @@ A status may only change once it is proven by a command and its captured output.
 | O7 | Model gateway (OpenAI-compatible router, fallback, caching, budgets, rate limits, circuit breaking) | partial | `pytest tests/m3` | 8 passed (fake/cached providers; cache, budgets, rate limit, circuit breaker, fallback; real providers not added) |
 | O8 | Observability (OTel GenAI spans, dashboards, trace replay) | partial | `python -m harnessops.gateway.trace_export` | wrote 1 span to `docs/results/trace-export.json` (spans only; dashboards/replay pending) |
 | O9 | Evaluation service (offline suites, repeated trials, pass^k, bootstrap, paired comparisons, judge calibration) | partial | `pytest tests/m4` | 12 passed (pass@1/pass^k, cluster+paired bootstrap, McNemar, Holm, ICC, required trials, deterministic report, judge kappa/bias; no real judge or external benchmark) |
-| O10 | Release controller (CI gate, shadow, canary, rollback, drift alerts) | not started | — | — |
+| O10 | Release controller (CI gate, shadow, canary, rollback, drift alerts) | working | `make demo-gate` | 3/3 bad harnesses blocked (prompt/model/schema), 0% false block; CI job `make gate` (scripted harnesses) |
 | O11 | Harness optimizer (trace-driven edits with per-edit predictions; held-out isolation) | not started | — | — |
 | O12 | Multi-tenancy (data, secrets, budgets, policies isolation; per-tenant reports) | not started | — | — |
 | O13 | Cloud and operations (Docker Compose, CI, IaC, load tests, SLOs, runbooks) | not started | — | — |
