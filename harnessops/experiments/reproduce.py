@@ -2,7 +2,7 @@
 
 import sys
 
-from harnessops.experiments import e1, e2
+from harnessops.experiments import e1, e2, e3, e4
 
 
 def main(argv: list[str]) -> int:
@@ -21,7 +21,19 @@ def main(argv: list[str]) -> int:
             f"E2: regenerated {e2.REPORT_PATH.as_posix()} from {len(e2_records)} saved decisions"
         )
         return 0
-    print(f"reproduce: unsupported TARGET={target!r} (supported: E1, E2)")
+    if target == "E3":
+        e3_result = e3.load_runs()
+        e3.REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        e3.REPORT_PATH.write_text(e3.build_report(e3_result), encoding="utf-8")
+        print(f"E3: regenerated {e3.REPORT_PATH.as_posix()}")
+        return 0
+    if target == "E4":
+        e4_result = e4.load_runs()
+        e4.REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        e4.REPORT_PATH.write_text(e4.build_report(e4_result), encoding="utf-8")
+        print(f"E4: regenerated {e4.REPORT_PATH.as_posix()}")
+        return 0
+    print(f"reproduce: unsupported TARGET={target!r} (supported: E1, E2, E3, E4)")
     return 1
 
 

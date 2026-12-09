@@ -1,0 +1,30 @@
+{
+  "prereg_tag": "e3e4-prereg-v1",
+  "result": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "rounds": 5,
+    "human": {
+      "search": 0.56375,
+      "selection": 0.5637500000000001,
+      "heldout": 0.56375
+    },
+    "optimizer": {
+      "search_gain": 0.16249999999999998,
+      "selection_gain": 0.16249999999999987,
+      "heldout_gain": 0.16249999999999998,
+      "gap": 0.0,
+      "prediction_hit_rate": 1.0,
+      "failed_predictions": []
+    },
+    "random": {
+      "search_gain": 0.11833333333333333,
+      "selection_gain": 0.11833333333333322,
+      "heldout_gain": 0.11833333333333333,
+      "gap": 0.0
+    }
+  }
+}

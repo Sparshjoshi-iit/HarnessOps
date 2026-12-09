@@ -1,0 +1,34 @@
+{
+  "prereg_tag": "e3e4-prereg-v1",
+  "result": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "rounds": 5,
+    "advantage_a": 0.16249999999999998,
+    "advantage_b": 0.13,
+    "retained": 0.8000000000000002,
+    "retune_gain": 0.13,
+    "retune_rounds": 5,
+    "ablation": {
+      "prompt": {
+        "loss_a": 0.0,
+        "loss_b": 0.0
+      },
+      "tools": {
+        "loss_a": 0.16249999999999998,
+        "loss_b": 0.13
+      },
+      "middleware": {
+        "loss_a": 0.0,
+        "loss_b": 0.0
+      },
+      "memory": {
+        "loss_a": 0.0,
+        "loss_b": 0.0
+      }
+    }
+  }
+}

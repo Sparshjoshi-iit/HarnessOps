@@ -7,7 +7,7 @@ else
     BIN := $(VENV)/bin
 endif
 
-.PHONY: setup lint typecheck test check reproduce run-e1 run-e2 gate demo-gate
+.PHONY: setup lint typecheck test check reproduce run-e1 run-e2 run-e3 run-e4 gate demo-gate
 
 setup: $(VENV)
 	$(BIN)/python -m pip install --upgrade pip
@@ -32,6 +32,12 @@ run-e1:
 
 run-e2:
 	$(BIN)/python -m harnessops.experiments.e2 run
+
+run-e3:
+	$(BIN)/python -m harnessops.experiments.e3 run
+
+run-e4:
+	$(BIN)/python -m harnessops.experiments.e4 run
 
 gate:
 	$(BIN)/python -m harnessops.release.gate $(CANDIDATE)
