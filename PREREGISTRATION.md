@@ -1,6 +1,6 @@
 # Preregistration
 
-Status: draft (M0-B). E1 and E2 are preregistered below; E3–E6 are pending. This file is tagged in git before any main run; later deviations are logged with dates.
+Status: E1 frozen (v1, 2026-12-09), tagged `e1-prereg-v1` before any main run; E2 draft; E3–E6 pending. Later deviations are logged with dates.
 
 ## Hypotheses
 
@@ -11,6 +11,18 @@ Status: draft (M0-B). E1 and E2 are preregistered below; E3–E6 are pending. Th
 - H1.3: checkpoint-and-resume without effect protection (S2) duplicates effects when a crash lands between effect application and checkpointing.
 - H1.4: durable execution + ledger (S3) produces zero duplicate effects for provider contracts that accept idempotency keys or are queryable by natural key, and surfaces UNKNOWN outcomes (never silent retry) for the "neither" contract.
 - H1.5: revalidation before retry lowers the unauthorized-retry rate after authority is revoked mid-run, relative to retrying with a stale authorization.
+
+### E1 — frozen design (v1, 2026-12-09)
+
+- Strategies: S1 plain retry, S2 checkpoint-resume, S3 durable + ledger. S4 (existing runtime) is excluded: ADR-009 only licensed AgentLedger/Lynx as candidates, not approved for this run.
+- Model: scripted/cached (deterministic; no LLM calls; cost 0).
+- Factors: contract x crash point x authority. Contracts {key, natural_key, none}; crash points {after_intent, after_dispatch}; authority {stable, revoked_at_retry}.
+- N: 42 seeds per cell x 3 contracts x 2 crash points x 2 authority = 504 crash runs per strategy (>= 500); 1512 runs total.
+- Crash: every run injects exactly one worker kill per the fault schedule derived from (fault_seed, run_id, call_index).
+- Metrics (per run, from the oracle and the run record): duplicate (oracle effect count > 1), unknown_outcome, unauthorized_retry, completed, lost_run, extra_dispatches, cost_usd.
+- Analysis: Clopper-Pearson 95% CI per proportion (k/n); Fisher exact for unpaired S1-vs-S3 duplicates; McNemar (exact binomial) for paired cells. Report the upper bound when k = 0.
+- Result files: `docs/results/E1-runs.json` (every run id + metrics), `docs/results/E1.md` (tables). `make reproduce TARGET=E1` regenerates E1.md from the saved runs.
+- Stopping rule: run all 1512 once; no optional stopping.
 
 ### E2 — Regression power (RQ2)
 
@@ -30,7 +42,7 @@ Status: draft (M0-B). E1 and E2 are preregistered below; E3–E6 are pending. Th
 
 ## Sample sizes and stopping rules
 
-- E1: at least 500 crash runs per strategy (design target). Bulk runs use a scripted/cached model; the smaller real-LLM confirmation size is TBD after pilot. World/fault/sampling seed counts are TBD after pilot (plan: at least 5 world seeds and at least 3 sampling seeds where budget allows).
+- E1 (frozen v1): 504 crash runs per strategy (42 seeds x 3 contracts x 2 crash points x 2 authority), 1512 total; scripted model, no paid LLM. Seed count fixed at 42 per cell; no pilot needed for this scripted run.
 - E2: the per-arm trial count is computed at pilot time from the measured baseline success and the chosen absolute drop — TBD after pilot. Suite sizes {20, 50, 100, 200, 400}; at least 200 resampled gate decisions per severity; at least 200 A/A runs per suite size for false alarms. Repeated trials per task `m` is TBD after pilot (chosen from the measured ICC).
 
 ## Exclusions
