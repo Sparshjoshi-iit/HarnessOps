@@ -1,6 +1,6 @@
 # Preregistration
 
-Status: E1 frozen (v1, 2026-12-09), tagged `e1-prereg-v1` before any main run; E2 draft; E3–E6 pending. Later deviations are logged with dates.
+Status: E1 frozen (v1) tagged `e1-prereg-v1`; E2 frozen (v1) tagged `e2-prereg-v1`; E3–E6 pending. Later deviations are logged with dates.
 
 ## Hypotheses
 
@@ -30,6 +30,16 @@ Status: E1 frozen (v1, 2026-12-09), tagged `e1-prereg-v1` before any main run; E
 - H2.2: repeated trials on a task are correlated (ICC > 0), so effective trials must be deflated by the design effect `1 + (m - 1) * ICC`.
 - H2.3: small suites over-rank and over-predict held-out/online outcomes; predictive validity (Spearman/Kendall) is positive but power and false alarms worsen as suite size shrinks.
 
+### E2 — frozen design (v1, 2026-12-09)
+
+- Simulated tasks (no LLM): latent per-task success `p_t ~ Beta(2.4, 1.6)` (mean 0.6, true ICC 0.2); `m = 5` trials per task.
+- Suite sizes {20, 50, 100, 200, 400}; severities (absolute drop) {0.05, 0.10, 0.15}; 200 resampled gate decisions per cell; 200 A/A decisions per suite size.
+- Gate: paired t-test (two-sided, alpha 0.05) on per-task success-rate difference (baseline - candidate); a regression is detected when p < 0.05 and the mean difference is positive.
+- Metrics: detection power per (suite, severity); false-alarm rate per suite size; ICC(1) estimate vs true 0.2; design effect `1 + (m - 1) * ICC`; required-trial table computed from p0 = 0.6 (scipy normal approximation) and checked against the plan.
+- Determinism: seeded per (suite, severity, resample); the report is byte-identical for the same inputs.
+- External benchmark: excluded from this run (requires a licence/local-run check first).
+- Stopping rule: fixed 200 decisions per cell; no optional stopping.
+
 ## Primary metrics
 
 - E1: duplicate-effect rate, unknown-outcome rate (resolved vs unresolved), unauthorized-retry rate, lost runs, completion, mean time to recovery (median and p95), and extra cost — all read from the hidden effect oracle, never from the application's own ledger.
@@ -43,7 +53,7 @@ Status: E1 frozen (v1, 2026-12-09), tagged `e1-prereg-v1` before any main run; E
 ## Sample sizes and stopping rules
 
 - E1 (frozen v1): 504 crash runs per strategy (42 seeds x 3 contracts x 2 crash points x 2 authority), 1512 total; scripted model, no paid LLM. Seed count fixed at 42 per cell; no pilot needed for this scripted run.
-- E2: the per-arm trial count is computed at pilot time from the measured baseline success and the chosen absolute drop — TBD after pilot. Suite sizes {20, 50, 100, 200, 400}; at least 200 resampled gate decisions per severity; at least 200 A/A runs per suite size for false alarms. Repeated trials per task `m` is TBD after pilot (chosen from the measured ICC).
+- E2 (frozen v1): simulated tasks with latent `p_t ~ Beta(2.4, 1.6)` (mean 0.6, true ICC 0.2), `m = 5` trials/task; suite sizes {20,50,100,200,400}; severities {0.05,0.10,0.15}; 200 resampled decisions per cell; 200 A/A decisions per suite size; gate = paired t-test (two-sided alpha 0.05) on per-task success-rate difference. Required-trial table computed from p0 = 0.6 (scipy normal approximation) and validated against the plan.
 
 ## Exclusions
 
