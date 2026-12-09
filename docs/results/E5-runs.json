@@ -1,0 +1,59 @@
+{
+  "prereg_tag": "e56-prereg-v1",
+  "configs": [
+    {
+      "name": "cache",
+      "model": "small",
+      "success": 0.7,
+      "tokens_per_success": 357.14285714285717,
+      "dollars_per_success": 8.571428571428573e-05
+    },
+    {
+      "name": "single_small",
+      "model": "small",
+      "success": 0.7,
+      "tokens_per_success": 714.2857142857143,
+      "dollars_per_success": 0.00017142857142857145
+    },
+    {
+      "name": "deterministic_controls",
+      "model": "small",
+      "success": 0.83,
+      "tokens_per_success": 783.132530120482,
+      "dollars_per_success": 0.00017349397590361447
+    },
+    {
+      "name": "code_style_tool",
+      "model": "small",
+      "success": 0.78,
+      "tokens_per_success": 897.4358974358975,
+      "dollars_per_success": 0.00019999999999999998
+    },
+    {
+      "name": "router",
+      "model": "mixed",
+      "success": 0.82,
+      "tokens_per_success": 1097.5609756097563,
+      "dollars_per_success": 0.0025792682926829265
+    },
+    {
+      "name": "cascade",
+      "model": "mixed",
+      "success": 0.8,
+      "tokens_per_success": 1000.0,
+      "dollars_per_success": 0.0031424999999999995
+    },
+    {
+      "name": "single_large",
+      "model": "large",
+      "success": 0.85,
+      "tokens_per_success": 1764.7058823529412,
+      "dollars_per_success": 0.009529411764705882
+    }
+  ],
+  "pareto": [
+    "cache",
+    "deterministic_controls",
+    "single_large"
+  ]
+}

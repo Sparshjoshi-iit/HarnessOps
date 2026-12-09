@@ -19,8 +19,8 @@ A status may only change once it is proven by a command and its captured output.
 | O9 | Evaluation service (offline suites, repeated trials, pass^k, bootstrap, paired comparisons, judge calibration) | partial | `pytest tests/m4` | 12 passed (pass@1/pass^k, cluster+paired bootstrap, McNemar, Holm, ICC, required trials, deterministic report, judge kappa/bias; no real judge or external benchmark) |
 | O10 | Release controller (CI gate, shadow, canary, rollback, drift alerts) | working | `make demo-gate` | 3/3 bad harnesses blocked (prompt/model/schema), 0% false block; CI job `make gate` (scripted harnesses) |
 | O11 | Harness optimizer (trace-driven edits with per-edit predictions; held-out isolation) | working | `pytest tests/m6` | 6 passed (scripted proposer, per-edit predictions verified, split isolation + DB-role access-denied test) |
-| O12 | Multi-tenancy (data, secrets, budgets, policies isolation; per-tenant reports) | not started | — | — |
-| O13 | Cloud and operations (Docker Compose, CI, IaC, load tests, SLOs, runbooks) | not started | — | — |
+| O12 | Multi-tenancy (data, secrets, budgets, policies isolation; per-tenant reports) | partial | `pytest tests/m7` | 6 passed (Postgres RLS, tenant cache, API, budgets, traces); per-tenant secrets store and cost reports pending |
+| O13 | Cloud and operations (Docker Compose, CI, IaC, load tests, SLOs, runbooks) | partial | `make reproduce TARGET=E6` | compose validated, Terraform plan-only, SLOs/runbooks, E6 load table; fresh-clone deploy not run |
 | O14 | Documentation (ADRs, architecture, threat model, results, postmortems, demo) | not started | — | — |
 
 ## Experiments
@@ -31,5 +31,5 @@ A status may only change once it is proven by a command and its captured output.
 | E2 | Regression power (detection power and false alarms vs trial count) | working | `make reproduce TARGET=E2` | byte-identical report (same SHA256) from 4000 saved decisions; ICC≈0.16; external benchmark not run |
 | E3 | Transfer (harness tuned on A run on B; component ablation) | working | `make reproduce TARGET=E3` | held-out advantage 0.162 on model-a, retained 80% on model-b; ablation table; byte-identical report |
 | E4 | Evolution (human vs optimizer vs random edits under equal budget) | working | `make reproduce TARGET=E4` | optimizer held-out gain 0.162 vs random 0.118, gap 0, prediction hit rate 100%; byte-identical report |
-| E5 | Cost frontier (routing/cascade/cache/code-style/deterministic controls) | not started | — | — |
-| E6 | Load (concurrent tenants, queue depth, bottleneck) | not started | — | — |
+| E5 | Cost frontier (routing/cascade/cache/code-style/deterministic controls) | working | `make reproduce TARGET=E5` | Pareto: cache, deterministic_controls, single_large; byte-identical report |
+| E6 | Load (concurrent tenants, queue depth, bottleneck) | working | `make reproduce TARGET=E6` | throughput 64→1233 req/s, p95 rises at 50 concurrency (this machine); byte-identical report |

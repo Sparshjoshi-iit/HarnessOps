@@ -55,7 +55,11 @@ class ModelGateway:
     def chat(self, request: ChatRequest, *, tenant: str = "default") -> ChatResponse:
         if self._tracer is None:
             return self._chat_inner(request, tenant, span=None)
-        attributes = {"gen_ai.operation.name": "chat", "gen_ai.request.model": request.model}
+        attributes = {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": request.model,
+            "harnessops.tenant": tenant,
+        }
         with self._tracer.start_as_current_span(
             f"chat {request.model}", attributes=attributes
         ) as span:
