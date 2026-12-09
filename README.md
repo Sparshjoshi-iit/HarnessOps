@@ -41,6 +41,16 @@ A synthesis with contradictions and limitations is in [docs/results/REPORT.md](d
   [docs/adr/ADR-001-durable-engine.md](docs/adr/ADR-001-durable-engine.md)); they are **not** regenerated
   by `make reproduce`. ADR-009's licence/arm64 facts came from PyPI metadata on 2026-12-09.
 
+## Run on Colab (no local compute)
+
+The experiments are scripted/deterministic and run on a Colab CPU runtime in seconds:
+
+- [`notebooks/00_reproduce.ipynb`](notebooks/00_reproduce.ipynb) — regenerate all E1–E6 tables from saved runs.
+- [`notebooks/01_run_experiments.ipynb`](notebooks/01_run_experiments.ipynb) — run E1–E6, then reproduce.
+- [`notebooks/02_tests.ipynb`](notebooks/02_tests.ipynb) — lint, type check and the test suite (Postgres tests skip without a DB).
+
+Set `REPO_URL` in the first cell to your fork/clone URL.
+
 ## Layout
 
 ```

@@ -10,8 +10,8 @@ A status may only change once it is proven by a command and its captured output.
 |---|---|---|---|---|
 | O1 | Mock enterprise world (ERP/AP, CRM, ticketing, email, IAM) with seeded data and verifiers | partial | `pytest tests/world` | 11 passed (ERP/AP + IAM only; CRM/ticketing/email and durable oracle pending) |
 | O2 | Fault injector (latency, 429/500, duplicate webhooks, partial writes, schema drift, worker kill) | partial | `pytest tests/faults` | 9 passed |
-| O3 | Workflow library (>=30 workflows, hidden variants, frozen search/selection/held-out/test splits) | not started | — | — |
-| O4 | Harness registry (versioned prompts/tools/policies/memory/middleware/model with hashes and lineage) | not started | — | — |
+| O3 | Workflow library (>=30 workflows, hidden variants, frozen search/selection/held-out/test splits) | working | `pytest tests/workflows` | 5 passed (32 workflows, 4 families, verifiers + forbidden effects, frozen `splits.lock`; 20% hand-check sample not produced) |
+| O4 | Harness registry (versioned prompts/tools/policies/memory/middleware/model with hashes and lineage) | working | `pytest tests/harness` | 3 passed (content-addressed hash, lineage, diff, deploy/rollback, component tags) |
 | O5 | Durable execution (Temporal or lease engine; leases, fencing, retries, cancellation) — reference implementation | partial | `pytest tests/exec` | 9 passed (leases/fencing/retry/resume; cancellation pending) |
 | O6 | Side-effect ledger (idempotency keys, intent-then-effect, unknown-outcome, reconciliation) | partial | `pytest tests/ledger` | 16 passed (in-memory ledger; persistent store pending) |
 | O7 | Model gateway (OpenAI-compatible router, fallback, caching, budgets, rate limits, circuit breaking) | partial | `pytest tests/m3` | 8 passed (fake/cached providers; cache, budgets, rate limit, circuit breaker, fallback; real providers not added) |
