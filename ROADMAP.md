@@ -13,7 +13,7 @@ A status may only change once it is proven by a command and its captured output.
 | O3 | Workflow library (>=30 workflows, hidden variants, frozen search/selection/held-out/test splits) | not started | — | — |
 | O4 | Harness registry (versioned prompts/tools/policies/memory/middleware/model with hashes and lineage) | not started | — | — |
 | O5 | Durable execution (Temporal or lease engine; leases, fencing, retries, cancellation) — reference implementation | partial | `pytest tests/exec` | 9 passed (leases/fencing/retry/resume; cancellation pending) |
-| O6 | Side-effect ledger (idempotency keys, intent-then-effect, unknown-outcome, reconciliation) | not started | — | — |
+| O6 | Side-effect ledger (idempotency keys, intent-then-effect, unknown-outcome, reconciliation) | partial | `pytest tests/ledger` | 16 passed (in-memory ledger; persistent store pending) |
 | O7 | Model gateway (OpenAI-compatible router, fallback, caching, budgets, rate limits, circuit breaking) | not started | — | — |
 | O8 | Observability (OTel GenAI spans, dashboards, trace replay) | not started | — | — |
 | O9 | Evaluation service (offline suites, repeated trials, pass^k, bootstrap, paired comparisons, judge calibration) | not started | — | — |
