@@ -17,11 +17,26 @@ Resolved from `make setup` on 2026-12-09. Declared ranges live in `pyproject.tom
 | Package | Version | License | Notes |
 |---|---|---|---|
 | pydantic | 2.14.4 | MIT | runtime |
+| fastapi | 0.166.0 | MIT | runtime (M1 mock world) |
+| starlette | 1.10.0 | BSD-3-Clause | runtime (via fastapi) |
+| uvicorn | 0.56.0 | BSD-3-Clause | runtime (mock world server) |
+| psycopg[binary] | 3.3.10 | LGPL-3.0 | runtime (M2 lease engine) |
 | pytest | 9.2.0 | MIT | dev |
 | ruff | 0.17.6 | MIT | dev |
 | mypy | 2.4.1 | MIT | dev |
 | pre-commit | 4.7.0 | MIT | dev |
+| httpx | 0.29.0 | BSD-3-Clause | dev (FastAPI TestClient) |
+| hypothesis | 6.170.35 | MPL-2.0 | dev (property tests) |
 
 ## Deviations
 
 - Local interpreter is 3.13.3 while `requires-python` is `>=3.12`; CI pins 3.12.
+
+## Comparison runtimes (ADR-009, checked 2026-12-09)
+
+Metadata read from PyPI JSON; guarantees remain vendor claims until tested under our chaos harness.
+
+| Package | Version | License | arm64 | Notes |
+|---|---|---|---|---|
+| agentledger-runtime | 1.6.1 | Apache-2.0 | yes (`py3-none-any`) | requires Python >=3.11; candidate S4 |
+| lynx-agent | 2.11.1 | Apache-2.0 | yes (`py3-none-any`) | requires Python >=3.11; candidate S4 |
