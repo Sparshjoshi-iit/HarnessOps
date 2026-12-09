@@ -1,6 +1,6 @@
 # Preregistration
 
-Status: E1 frozen (v1) tagged `e1-prereg-v1`; E2 frozen (v1) tagged `e2-prereg-v1`; E3–E6 pending. Later deviations are logged with dates.
+Status: E1 frozen (v1) tagged `e1-prereg-v1`; E2 frozen (v1) tagged `e2-prereg-v1`; E3/E4 frozen (v1) tagged `e3e4-prereg-v1`; E5–E6 pending. Later deviations are logged with dates.
 
 ## Hypotheses
 
@@ -39,6 +39,16 @@ Status: E1 frozen (v1) tagged `e1-prereg-v1`; E2 frozen (v1) tagged `e2-prereg-v
 - Determinism: seeded per (suite, severity, resample); the report is byte-identical for the same inputs.
 - External benchmark: excluded from this run (requires a licence/local-run check first).
 - Stopping rule: fixed 200 decisions per cell; no optional stopping.
+
+### E3/E4 — frozen design (v1, 2026-12-09)
+
+- Scripted harness-quality model (no LLM): components {prompt, tools, middleware, memory}, `success = clip(BASE + model_factor * sum(family_weight[c] * harness[c]))`; model factors {model-a: 1.0, model-b: 0.8, model-c: 0.6}; human components fixed.
+- Tasks: 4 families x variants; per family search = variants 0-3, selection = 4-6, held-out = 7-8, test = 9. Frozen by construction; the optimizer view may read only search.
+- Optimizer: scripted proposer picks the worst search family and a high-weight component, +0.1 step; each edit states a predicted family; accepted only on selection improvement; prediction verified next round. Isolation: `SplitStore` denies the optimizer role access to selection/held-out; a Postgres `optimizer_ro` role has SELECT only on search tables (automated access-denied test).
+- Arms (E4): human (no edits), optimizer, random edits; equal edit budget (5 rounds); 3 seeds each; report dev/search, selection, held-out gains, gap, prediction hit rate, failed predictions.
+- E3: tune on model-a, run unchanged on model-b (advantage retained), retune on model-b (cost), and component ablation (revert prompt/tools/middleware/memory one at a time; loss on a and b). 3 optimizer seeds.
+- Determinism and reproduction: results saved to `docs/results/E3-runs.json` / `E4-runs.json`; `make reproduce TARGET=E3|E4` regenerates the tables.
+- No paid LLM is used; all arms are scripted.
 
 ## Primary metrics
 
