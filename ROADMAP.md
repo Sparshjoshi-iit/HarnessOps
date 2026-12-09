@@ -16,7 +16,7 @@ A status may only change once it is proven by a command and its captured output.
 | O6 | Side-effect ledger (idempotency keys, intent-then-effect, unknown-outcome, reconciliation) | partial | `pytest tests/ledger` | 16 passed (in-memory ledger; persistent store pending) |
 | O7 | Model gateway (OpenAI-compatible router, fallback, caching, budgets, rate limits, circuit breaking) | partial | `pytest tests/m3` | 8 passed (fake/cached providers; cache, budgets, rate limit, circuit breaker, fallback; real providers not added) |
 | O8 | Observability (OTel GenAI spans, dashboards, trace replay) | partial | `python -m harnessops.gateway.trace_export` | wrote 1 span to `docs/results/trace-export.json` (spans only; dashboards/replay pending) |
-| O9 | Evaluation service (offline suites, repeated trials, pass^k, bootstrap, paired comparisons, judge calibration) | not started | — | — |
+| O9 | Evaluation service (offline suites, repeated trials, pass^k, bootstrap, paired comparisons, judge calibration) | partial | `pytest tests/m4` | 12 passed (pass@1/pass^k, cluster+paired bootstrap, McNemar, Holm, ICC, required trials, deterministic report, judge kappa/bias; no real judge or external benchmark) |
 | O10 | Release controller (CI gate, shadow, canary, rollback, drift alerts) | not started | — | — |
 | O11 | Harness optimizer (trace-driven edits with per-edit predictions; held-out isolation) | not started | — | — |
 | O12 | Multi-tenancy (data, secrets, budgets, policies isolation; per-tenant reports) | not started | — | — |
@@ -28,7 +28,7 @@ A status may only change once it is proven by a command and its captured output.
 | # | Experiment | Status | Proving command | Output |
 |---|---|---|---|---|
 | E1 | Chaos (kill, delay, duplicate, drop across recovery strategies) | partial | `make reproduce TARGET=E1` | regenerated `docs/results/E1.md` from 1512 saved runs (scripted model; S4 excluded; real-LLM confirmation not run) |
-| E2 | Regression power (detection power and false alarms vs trial count) | not started | — | — |
+| E2 | Regression power (detection power and false alarms vs trial count) | working | `make reproduce TARGET=E2` | byte-identical report (same SHA256) from 4000 saved decisions; ICC≈0.16; external benchmark not run |
 | E3 | Transfer (harness tuned on A run on B; component ablation) | not started | — | — |
 | E4 | Evolution (human vs optimizer vs random edits under equal budget) | not started | — | — |
 | E5 | Cost frontier (routing/cascade/cache/code-style/deterministic controls) | not started | — | — |

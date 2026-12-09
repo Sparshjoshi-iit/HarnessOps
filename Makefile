@@ -7,7 +7,7 @@ else
     BIN := $(VENV)/bin
 endif
 
-.PHONY: setup lint typecheck test check reproduce run-e1
+.PHONY: setup lint typecheck test check reproduce run-e1 run-e2
 
 setup: $(VENV)
 	$(BIN)/python -m pip install --upgrade pip
@@ -29,6 +29,9 @@ check: lint typecheck test
 
 run-e1:
 	$(BIN)/python -m harnessops.experiments.e1 run
+
+run-e2:
+	$(BIN)/python -m harnessops.experiments.e2 run
 
 reproduce:
 	$(BIN)/python -m harnessops.experiments.reproduce $(TARGET)
