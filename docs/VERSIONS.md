@@ -29,6 +29,12 @@ Resolved from `make setup` on 2026-12-09. Declared ranges live in `pyproject.tom
 | hypothesis | 6.170.35 | MPL-2.0 | dev (property tests) |
 | scipy | 1.18.1 | BSD-3-Clause | dev (exact binomial CIs) |
 | numpy | 2.5.5 | BSD-3-Clause | runtime (via scipy) |
+| opentelemetry-sdk | 1.46.1 | Apache-2.0 | runtime (O8) |
+| opentelemetry-semantic-conventions | 0.67b1 | Apache-2.0 | via sdk |
+
+## Semantic conventions
+
+OTel GenAI agent spans are **Development** status. Attribute names used here were verified from the official spec on 2026-12-09 (`gen-ai-agent-spans.md`): `gen_ai.operation.name`, `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `error.type`; span name `{operation} {agent.name}` (we use `chat {model}`). Pin by package version; re-verify on upgrade.
 
 ## Deviations
 

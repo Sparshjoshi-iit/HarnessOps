@@ -14,8 +14,8 @@ A status may only change once it is proven by a command and its captured output.
 | O4 | Harness registry (versioned prompts/tools/policies/memory/middleware/model with hashes and lineage) | not started | — | — |
 | O5 | Durable execution (Temporal or lease engine; leases, fencing, retries, cancellation) — reference implementation | partial | `pytest tests/exec` | 9 passed (leases/fencing/retry/resume; cancellation pending) |
 | O6 | Side-effect ledger (idempotency keys, intent-then-effect, unknown-outcome, reconciliation) | partial | `pytest tests/ledger` | 16 passed (in-memory ledger; persistent store pending) |
-| O7 | Model gateway (OpenAI-compatible router, fallback, caching, budgets, rate limits, circuit breaking) | not started | — | — |
-| O8 | Observability (OTel GenAI spans, dashboards, trace replay) | not started | — | — |
+| O7 | Model gateway (OpenAI-compatible router, fallback, caching, budgets, rate limits, circuit breaking) | partial | `pytest tests/m3` | 8 passed (fake/cached providers; cache, budgets, rate limit, circuit breaker, fallback; real providers not added) |
+| O8 | Observability (OTel GenAI spans, dashboards, trace replay) | partial | `python -m harnessops.gateway.trace_export` | wrote 1 span to `docs/results/trace-export.json` (spans only; dashboards/replay pending) |
 | O9 | Evaluation service (offline suites, repeated trials, pass^k, bootstrap, paired comparisons, judge calibration) | not started | — | — |
 | O10 | Release controller (CI gate, shadow, canary, rollback, drift alerts) | not started | — | — |
 | O11 | Harness optimizer (trace-driven edits with per-edit predictions; held-out isolation) | not started | — | — |

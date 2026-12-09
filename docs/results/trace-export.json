@@ -1,0 +1,56 @@
+[
+  {
+    "name": "chat fake-model",
+    "context": {
+      "trace_id": "0xc3ea399af45274e66a29cc02ae11118e",
+      "span_id": "0x583d96ebbb453466",
+      "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": null,
+    "start_time": "2026-12-09T19:18:01.607924Z",
+    "end_time": "2026-12-09T19:18:01.611004Z",
+    "status": {
+      "status_code": "ERROR",
+      "description": "CircuitOpen: all providers failed or circuits are open"
+    },
+    "attributes": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.request.model": "fake-model",
+      "error.type": "CircuitOpen"
+    },
+    "events": [
+      {
+        "name": "exception",
+        "timestamp": "2026-12-09T19:18:01.609287Z",
+        "attributes": {
+          "exception.type": "harnessops.gateway.gateway.CircuitOpen",
+          "exception.message": "all providers failed or circuits are open",
+          "exception.stacktrace": "Traceback (most recent call last):\n  File \"C:\\Users\\joshi\\OneDrive\\Desktop\\HarnessOps\\harnessops\\gateway\\gateway.py\", line 100, in _invoke\n    response = provider.complete(request)\n  File \"C:\\Users\\joshi\\OneDrive\\Desktop\\HarnessOps\\harnessops\\gateway\\providers.py\", line 45, in complete\n    raise ProviderError(\"provider down\")\nharnessops.gateway.providers.ProviderError: provider down\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\joshi\\OneDrive\\Desktop\\HarnessOps\\harnessops\\gateway\\gateway.py\", line 75, in _chat_inner\n    response = self._invoke(request)\n  File \"C:\\Users\\joshi\\OneDrive\\Desktop\\HarnessOps\\harnessops\\gateway\\gateway.py\", line 109, in _invoke\n    raise CircuitOpen(\"all providers failed or circuits are open\") from last_exc\nharnessops.gateway.gateway.CircuitOpen: all providers failed or circuits are open\n",
+          "exception.escaped": "False"
+        }
+      },
+      {
+        "name": "exception",
+        "timestamp": "2026-12-09T19:18:01.610988Z",
+        "attributes": {
+          "exception.type": "harnessops.gateway.gateway.CircuitOpen",
+          "exception.message": "all providers failed or circuits are open",
+          "exception.stacktrace": "Traceback (most recent call last):\n  File \"C:\\Users\\joshi\\OneDrive\\Desktop\\HarnessOps\\harnessops\\gateway\\gateway.py\", line 100, in _invoke\n    response = provider.complete(request)\n  File \"C:\\Users\\joshi\\OneDrive\\Desktop\\HarnessOps\\harnessops\\gateway\\providers.py\", line 45, in complete\n    raise ProviderError(\"provider down\")\nharnessops.gateway.providers.ProviderError: provider down\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\joshi\\OneDrive\\Desktop\\HarnessOps\\.venv\\Lib\\site-packages\\opentelemetry\\trace\\__init__.py\", line 634, in use_span\n    yield span\n  File \"C:\\Users\\joshi\\OneDrive\\Desktop\\HarnessOps\\.venv\\Lib\\site-packages\\opentelemetry\\sdk\\trace\\__init__.py\", line 1252, in start_as_current_span\n    yield span\n  File \"C:\\Users\\joshi\\OneDrive\\Desktop\\HarnessOps\\harnessops\\gateway\\gateway.py\", line 62, in chat\n    return self._chat_inner(request, tenant, span=span)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\joshi\\OneDrive\\Desktop\\HarnessOps\\harnessops\\gateway\\gateway.py\", line 75, in _chat_inner\n    response = self._invoke(request)\n  File \"C:\\Users\\joshi\\OneDrive\\Desktop\\HarnessOps\\harnessops\\gateway\\gateway.py\", line 109, in _invoke\n    raise CircuitOpen(\"all providers failed or circuits are open\") from last_exc\nharnessops.gateway.gateway.CircuitOpen: all providers failed or circuits are open\n",
+          "exception.escaped": "False"
+        }
+      }
+    ],
+    "links": [],
+    "resource": {
+      "attributes": {
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.46.1",
+        "service.instance.id": "bfc6536c-be4e-4819-b34f-3d32c3d055d4",
+        "service.name": "unknown_service:python.exe"
+      },
+      "schema_url": ""
+    }
+  }
+]
