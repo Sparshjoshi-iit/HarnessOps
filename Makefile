@@ -2,54 +2,61 @@ PYTHON ?= python
 VENV := .venv
 
 ifeq ($(OS),Windows_NT)
-    BIN := $(VENV)/Scripts
+    VENV_PY := $(VENV)/Scripts/python.exe
 else
-    BIN := $(VENV)/bin
+    VENV_PY := $(VENV)/bin/python
+endif
+
+# Use the venv interpreter if it exists; otherwise the active Python (CI/Colab).
+ifeq ($(wildcard $(VENV_PY)),)
+    RUN := $(PYTHON)
+else
+    RUN := $(VENV_PY)
 endif
 
 .PHONY: setup lint typecheck test check reproduce run-e1 run-e2 run-e3 run-e4 run-e5 run-e6 gate demo-gate
 
 setup: $(VENV)
-	$(BIN)/python -m pip install --upgrade pip
-	$(BIN)/python -m pip install -e ".[dev]"
+	$(VENV_PY) -m pip install --upgrade pip
+	$(VENV_PY) -m pip install -e ".[dev]"
 
 $(VENV):
 	$(PYTHON) -m venv $(VENV)
 
 lint:
-	$(BIN)/ruff check .
+	$(RUN) -m ruff check .
 
 typecheck:
-	$(BIN)/mypy harnessops
+	$(RUN) -m mypy harnessops
 
 test:
-	$(BIN)/pytest
+	$(RUN) -m pytest
 
 check: lint typecheck test
 
 run-e1:
-	$(BIN)/python -m harnessops.experiments.e1 run
+	$(RUN) -m harnessops.experiments.e1 run
 
 run-e2:
-	$(BIN)/python -m harnessops.experiments.e2 run
+	$(RUN) -m harnessops.experiments.e2 run
 
 run-e3:
-	$(BIN)/python -m harnessops.experiments.e3 run
+	$(RUN) -m harnessops.experiments.e3 run
 
 run-e4:
-	$(BIN)/python -m harnessops.experiments.e4 run
+	$(RUN) -m harnessops.experiments.e4 run
 
 run-e5:
-	$(BIN)/python -m harnessops.experiments.e5 run
+	$(RUN) -m harnessops.experiments.e5 run
 
 run-e6:
-	$(BIN)/python -m harnessops.experiments.e6 run
+	$(RUN) -m harnessops.experiments.e6 run
 
 gate:
-	$(BIN)/python -m harnessops.release.gate $(CANDIDATE)
+	$(RUN) -m harnessops.release.gate $(CANDIDATE)
 
 demo-gate:
-	$(BIN)/python -m harnessops.release.demo
+	$(RUN) -m harnessops.release.demo
 
 reproduce:
-	$(BIN)/python -m harnessops.experiments.reproduce $(TARGET)
+	$(RUN) -m harnessops.experiments.reproduce $(TARGET)
