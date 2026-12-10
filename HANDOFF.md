@@ -28,9 +28,10 @@ All remaining work needs spend or unavailable infra, so it is intentionally not 
   Compose run, Locust/k6.
 - Apply `RELATED_WORK.md` §4 to `plan.md`.
 
-Recorded evaluations run via the Colab notebooks (`notebooks/*.ipynb`); the study is scripted. A Groq
-key was provided but returned **401** (invalid/revoked) and was removed, not committed; a valid free key
-can be used in `notebooks/03_e1_groq.ipynb` to run the real-model confirmation.
+Recorded evaluations run via the Colab notebooks (`notebooks/*.ipynb`); the study is scripted. A second
+(valid) Groq key was used for a 5-call real-model confirmation with `openai/gpt-oss-20b`, saved to
+`docs/results/E1-real.json` (4/5 non-empty; one call spent the 512-token budget on reasoning). The key
+is not stored or committed.
 
 ## Open risks
 

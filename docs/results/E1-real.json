@@ -1,0 +1,41 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "n": 5,
+  "results": [
+    {
+      "i": 0,
+      "content": "OK (0)",
+      "input_tokens": 80,
+      "output_tokens": 170,
+      "cached": false
+    },
+    {
+      "i": 1,
+      "content": "OK",
+      "input_tokens": 80,
+      "output_tokens": 116,
+      "cached": false
+    },
+    {
+      "i": 2,
+      "content": "OK (2)",
+      "input_tokens": 80,
+      "output_tokens": 299,
+      "cached": false
+    },
+    {
+      "i": 3,
+      "content": "",
+      "input_tokens": 80,
+      "output_tokens": 512,
+      "cached": false
+    },
+    {
+      "i": 4,
+      "content": "okay",
+      "input_tokens": 80,
+      "output_tokens": 158,
+      "cached": false
+    }
+  ]
+}

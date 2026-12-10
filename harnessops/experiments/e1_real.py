@@ -30,7 +30,7 @@ def run(n: int = 5) -> dict[str, Any]:
         request = ChatRequest(
             model=provider.model,
             messages=[Message(role="user", content=f"Reply with the single word OK ({index}).")],
-            max_tokens=8,
+            max_tokens=512,
         )
         response = gateway.chat(request)
         results.append(
