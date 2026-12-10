@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from harnessops.ledger.ledger import SideEffectLedger, compute_key
+from harnessops.ledger.ledger import LedgerStore, compute_key
 from harnessops.ledger.models import LedgerState
 from harnessops.world.models import EffectKind, Payment, ProviderContract
 from harnessops.world.state import WorldState, apply_payment
@@ -23,7 +23,7 @@ class LedgerRunner:
     def __init__(
         self,
         world: WorldState,
-        ledger: SideEffectLedger,
+        ledger: LedgerStore,
         contract: ProviderContract,
         authorize: Callable[[], bool] | None = None,
     ) -> None:

@@ -52,6 +52,12 @@ class ModelGateway:
             self._trackers[tenant] = tracker
         return tracker
 
+    def cost_report(self, tenant: str) -> dict[str, float]:
+        tracker = self._trackers.get(tenant)
+        if tracker is None:
+            return {"spent_usd": 0.0, "tokens": 0.0}
+        return {"spent_usd": tracker.spent_usd, "tokens": float(tracker.tokens)}
+
     def chat(self, request: ChatRequest, *, tenant: str = "default") -> ChatResponse:
         if self._tracer is None:
             return self._chat_inner(request, tenant, span=None)

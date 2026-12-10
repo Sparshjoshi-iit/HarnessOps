@@ -2,41 +2,43 @@
 
 ## Current state
 
-M0–M8 milestone prompts are complete, and the two previously "not started" objectives (O3, O4) are now
-implemented and tested. No objective is "not started" any more; several remain partial and the study is
-scripted/simulated (no paid LLM).
+M0–M8 milestone prompts are complete. O3/O4 are implemented, and the latest pass closed several
+no-spend partials. Everything is pushed to `https://github.com/Sparshjoshi-iit/HarnessOps`.
 
-- O3 workflow library: `harnessops/workflows/` — 32 workflows across 4 families, hidden variants,
-  state verifiers + forbidden effects, scripted baseline executor, and frozen `splits.lock`.
-- O4 harness registry: `harnessops/harness/registry.py` — file-based components, content-addressed
-  hash, lineage, diff, deploy/rollback pointer, component tags.
-- Experiments E1–E6 (scripted/simulated) with saved runs and `make reproduce` (all targets).
-- Colab notebooks in `notebooks/` (reproduce, run experiments, tests) so evaluations run remotely.
-- Docs: README, architecture, STRIDE threat model, results report, 3 postmortems, demo outline, DoD audit.
-- Build: 119 tests pass, ruff/mypy clean.
+Latest no-spend closures:
+- O5: lease-engine **cancellation** (`cancel`/`is_cancelled`; cancelled runs reject step writes).
+- O6: **persistent Postgres ledger** (`PostgresLedger`) alongside the in-memory store; `LedgerStore` protocol.
+- O8: **trace replay** explainer (`harnessops.gateway.replay.explain_failure`).
+- O12: **per-tenant secrets** (in-memory) and **per-tenant cost report** (`gateway.cost_report`).
+- O3/O4: 32-workflow library (+20% sample) and file-based harness registry.
 
 ### Status snapshot (ROADMAP)
 
-- Working: O3, O4, O10, O11, O14; experiments E2, E3, E4, E5, E6.
-- Partial: O1 (ERP/AP+IAM only), O2, O5 (no cancellation/Temporal), O6 (in-memory), O7 (fake providers),
-  O8 (spans only), O9 (no real judge/external benchmark), O12 (no secrets/cost reports), O13
-  (Compose/Terraform/k6 not run); E1 (scripted only).
+- Working: O3, O4, O5, O6, O10, O11, O14; experiments E2, E3, E4, E5, E6.
+- Partial: O1 (ERP/AP+IAM only), O2, O7 (fake providers), O8 (dashboards pending), O9 (no real
+  judge/external benchmark), O12 (per-tenant policy enforcement pending), O13 (Compose/Terraform/k6
+  not run); E1 (scripted only).
 
 ## Next step
 
-To reach full spec completeness: persistent effect oracle + ledger; cancellation; real provider adapters
-and a real-LLM E1 (ask before spend); external benchmarks (licence/local check); S4 (AgentLedger/Lynx);
-O8 dashboards + trace replay; O12 secrets store + cost reports; O13 `terraform plan`, Docker Compose,
-Locust/k6; apply `RELATED_WORK.md` §4 to `plan.md`; produce the 20% workflow hand-check sample.
+All remaining work needs spend or unavailable infra, so it is intentionally not done:
+- Real-LLM E1 + S4 (AgentLedger/Lynx) and external benchmarks — need a provider budget and a
+  licence/local-run check (no spend requested).
+- O8 dashboards/Collector runtime; O12 per-tenant policy enforcement; O13 `terraform plan`, Docker
+  Compose run, Locust/k6.
+- Apply `RELATED_WORK.md` §4 to `plan.md`.
+
+Recorded evaluations run via the Colab notebooks (`notebooks/*.ipynb`); the study is scripted.
 
 ## Open risks
 
-- All experiments are scripted/simulated; no real provider calls or spend. E1 real-LLM + S4 and external
-  benchmarks are not run.
-- The effect oracle and ledger are in-memory; not durable.
-- O12/O13 partials as listed above; Terraform plan-only and `terraform plan` not run; Compose validated
-  but not run; E6 is an in-process ASGI harness, not Locust/k6.
-- Postgres tests need WSL Postgres (`localhost:5432`); CI has no PG service. Colab tests skip PG tests.
+- Experiments E1–E6 are scripted/simulated; no real provider calls or spend. E1 real-LLM + S4 and
+  external benchmarks are not run.
+- O1 world is ERP/AP + IAM only; the world's effect oracle is still in-memory.
+- O13 partial: Compose validated but not run; Terraform plan-only (`terraform plan` not run); E6 is an
+  in-process ASGI harness, not Locust/k6. Fresh clone verified earlier.
+- Postgres-backed tests need WSL Postgres (`localhost:5432`); they skip when it is down. CI has no PG
+  service; Colab tests skip PG tests.
 - Local Python 3.13.3 vs pinned 3.12 (CI 3.12).
 
 ## Exact commands
@@ -46,4 +48,4 @@ Locust/k6; apply `RELATED_WORK.md` §4 to `plan.md`; produce the 20% workflow ha
 - `make run-e1 .. make run-e6`
 - `make demo-gate`, `make gate`, `make gate CANDIDATE=prompt-regression`
 - `python -m harnessops.gateway.trace_export`
-- Colab: open `notebooks/00_reproduce.ipynb` (set `REPO_URL`), or `01_run_experiments.ipynb`.
+- Colab: `notebooks/00_reproduce.ipynb`, `01_run_experiments.ipynb`, `02_tests.ipynb`.

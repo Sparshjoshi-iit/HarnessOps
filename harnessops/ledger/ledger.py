@@ -2,9 +2,23 @@
 
 import hashlib
 import json
-from typing import Any
+from typing import Any, Protocol
 
 from harnessops.ledger.models import LedgerEntry, LedgerState
+
+
+class LedgerStore(Protocol):
+    def intent(
+        self, key: str, run_id: str, step_id: int, natural_key: str, contract: str
+    ) -> LedgerEntry: ...
+
+    def get(self, key: str) -> LedgerEntry | None: ...
+
+    def mark(
+        self, key: str, state: LedgerState, result: str | None = None
+    ) -> LedgerEntry: ...
+
+    def entries(self) -> list[LedgerEntry]: ...
 
 
 def compute_key(run_id: str, step_id: int, args: dict[str, Any]) -> str:

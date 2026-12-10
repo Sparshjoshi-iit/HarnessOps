@@ -46,6 +46,19 @@ class LeaseEngine:
                 (run_id,),
             )
 
+    def cancel(self, run_id: str) -> None:
+        with psycopg.connect(self.dsn, autocommit=True) as conn:
+            conn.execute(
+                "UPDATE runs SET status = 'cancelled' WHERE run_id = %s", (run_id,)
+            )
+
+    def is_cancelled(self, run_id: str) -> bool:
+        with psycopg.connect(self.dsn, autocommit=True) as conn:
+            row = conn.execute(
+                "SELECT status FROM runs WHERE run_id = %s", (run_id,)
+            ).fetchone()
+        return row is not None and row[0] == "cancelled"
+
     def acquire(self, run_id: str, owner: str, ttl_seconds: float) -> Lease | None:
         expires = time.time() + ttl_seconds
         with psycopg.connect(self.dsn, autocommit=True) as conn:
@@ -102,6 +115,11 @@ class LeaseEngine:
 
     def record_step(self, run_id: str, step_id: int, token: int) -> bool:
         with psycopg.connect(self.dsn) as conn:
+            status_row = conn.execute(
+                "SELECT status FROM runs WHERE run_id = %s", (run_id,)
+            ).fetchone()
+            if status_row is not None and status_row[0] == "cancelled":
+                return False
             row = conn.execute(
                 "SELECT fencing_token FROM leases WHERE run_id = %s FOR UPDATE",
                 (run_id,),
