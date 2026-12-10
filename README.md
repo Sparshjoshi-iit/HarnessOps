@@ -49,7 +49,7 @@ The experiments are scripted/deterministic and run on a Colab CPU runtime in sec
 - [`notebooks/01_run_experiments.ipynb`](notebooks/01_run_experiments.ipynb) — run E1–E6, then reproduce.
 - [`notebooks/02_tests.ipynb`](notebooks/02_tests.ipynb) — lint, type check and the test suite (Postgres tests skip without a DB).
 
-Set `REPO_URL` in the first cell to your fork/clone URL.
+`REPO_URL` is pre-set to `Sparshjoshi-iit/HarnessOps`, so the "Open in Colab" links below work directly.
 
 ## Layout
 
