@@ -14,10 +14,10 @@ Latest no-spend closures:
 
 ### Status snapshot (ROADMAP)
 
-- Working: O3, O4, O5, O6, O10, O11, O14; experiments E2, E3, E4, E5, E6.
-- Partial: O1 (ERP/AP+IAM only), O2, O7 (fake providers), O8 (dashboards pending), O9 (no real
-  judge/external benchmark), O12 (per-tenant policy enforcement pending), O13 (Compose/Terraform/k6
-  not run); E1 (scripted only).
+- Working: O3, O4, O5, O6, O10, O11, O12, O14; experiments E2, E3, E4, E5, E6.
+- Partial: O1 (ERP/AP+IAM only), O2, O7 (fake providers), O8 (dashboards scaffold only), O9 (no real
+  judge/external benchmark), O13 (Compose/Terraform/k6 not run); E1 (scripted; real-model path ready,
+  provided key returned 401).
 
 ## Next step
 
@@ -28,7 +28,9 @@ All remaining work needs spend or unavailable infra, so it is intentionally not 
   Compose run, Locust/k6.
 - Apply `RELATED_WORK.md` §4 to `plan.md`.
 
-Recorded evaluations run via the Colab notebooks (`notebooks/*.ipynb`); the study is scripted.
+Recorded evaluations run via the Colab notebooks (`notebooks/*.ipynb`); the study is scripted. A Groq
+key was provided but returned **401** (invalid/revoked) and was removed, not committed; a valid free key
+can be used in `notebooks/03_e1_groq.ipynb` to run the real-model confirmation.
 
 ## Open risks
 

@@ -1,0 +1,13 @@
+{
+  "title": "HarnessOps",
+  "schemaVersion": 39,
+  "version": 1,
+  "_comment": "Scaffold only: requires Prometheus metrics emitted by the app (not yet instrumented) and a running Grafana stack. Not wired to live data.",
+  "panels": [
+    {"id": 1, "type": "timeseries", "title": "Task success", "targets": [{"expr": "harnessops_success_rate", "legendFormat": "success"}]},
+    {"id": 2, "type": "timeseries", "title": "p95 latency (ms)", "targets": [{"expr": "histogram_quantile(0.95, harnessops_latency_ms_bucket)", "legendFormat": "p95"}]},
+    {"id": 3, "type": "timeseries", "title": "Cost per success (USD)", "targets": [{"expr": "harnessops_cost_per_success_usd", "legendFormat": "cost"}]},
+    {"id": 4, "type": "timeseries", "title": "Retries / s", "targets": [{"expr": "rate(harnessops_retries_total[5m])", "legendFormat": "retries"}]},
+    {"id": 5, "type": "timeseries", "title": "Unknown-outcome rate", "targets": [{"expr": "harnessops_unknown_outcome_rate", "legendFormat": "unknown"}]}
+  ]
+}

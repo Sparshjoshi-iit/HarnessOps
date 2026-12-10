@@ -15,11 +15,11 @@ A status may only change once it is proven by a command and its captured output.
 | O5 | Durable execution (Temporal or lease engine; leases, fencing, retries, cancellation) — reference implementation | working | `pytest tests/exec` | 10 passed (own Postgres engine: leases/fencing/retry/resume/cancel; Temporal comparison not run) |
 | O6 | Side-effect ledger (idempotency keys, intent-then-effect, unknown-outcome, reconciliation) | working | `pytest tests/ledger` | 17 passed (in-memory + Postgres stores; reconciler + revalidation) |
 | O7 | Model gateway (OpenAI-compatible router, fallback, caching, budgets, rate limits, circuit breaking) | partial | `pytest tests/m3` | 8 passed (fake/cached providers; cache, budgets, rate limit, circuit breaker, fallback; real providers not added) |
-| O8 | Observability (OTel GenAI spans, dashboards, trace replay) | partial | `pytest tests/m3` | 9 passed (spans, trace export, replay explainer; dashboards pending) |
+| O8 | Observability (OTel GenAI spans, dashboards, trace replay) | partial | `pytest tests/m3` | 9 passed (spans, trace export, replay explainer); Grafana dashboard scaffold in `infra/grafana` (not wired/run) |
 | O9 | Evaluation service (offline suites, repeated trials, pass^k, bootstrap, paired comparisons, judge calibration) | partial | `pytest tests/m4` | 12 passed (pass@1/pass^k, cluster+paired bootstrap, McNemar, Holm, ICC, required trials, deterministic report, judge kappa/bias; no real judge or external benchmark) |
 | O10 | Release controller (CI gate, shadow, canary, rollback, drift alerts) | working | `make demo-gate` | 3/3 bad harnesses blocked (prompt/model/schema), 0% false block; CI job `make gate` (scripted harnesses) |
 | O11 | Harness optimizer (trace-driven edits with per-edit predictions; held-out isolation) | working | `pytest tests/m6` | 6 passed (scripted proposer, per-edit predictions verified, split isolation + DB-role access-denied test) |
-| O12 | Multi-tenancy (data, secrets, budgets, policies isolation; per-tenant reports) | partial | `pytest tests/m7` | 8 passed (RLS, tenant cache/API/budgets/traces, in-memory secrets, per-tenant cost report); per-tenant policy enforcement pending |
+| O12 | Multi-tenancy (data, secrets, budgets, policies isolation; per-tenant reports) | working | `pytest tests/m7` | 9 passed (RLS, cache/API/budgets/traces, in-memory secrets, cost report, per-tenant policy engine) |
 | O13 | Cloud and operations (Docker Compose, CI, IaC, load tests, SLOs, runbooks) | partial | `make reproduce TARGET=E6` | compose validated, Terraform plan-only, SLOs/runbooks, E6 load table; fresh-clone deploy verified (make setup && make reproduce); terraform plan not run |
 | O14 | Documentation (ADRs, architecture, threat model, results, postmortems, demo) | working | `make reproduce` | README, architecture, STRIDE threat model, REPORT, 3 postmortems, demo outline, DoD audit; fresh clone passed `make setup && make reproduce` |
 
@@ -27,7 +27,7 @@ A status may only change once it is proven by a command and its captured output.
 
 | # | Experiment | Status | Proving command | Output |
 |---|---|---|---|---|
-| E1 | Chaos (kill, delay, duplicate, drop across recovery strategies) | partial | `make reproduce TARGET=E1` | regenerated `docs/results/E1.md` from 1512 saved runs (scripted model; S4 excluded; real-LLM confirmation not run) |
+| E1 | Chaos (kill, delay, duplicate, drop across recovery strategies) | partial | `make reproduce TARGET=E1` | 1512 scripted runs saved; real-model Groq path + `notebooks/03_e1_groq.ipynb` ready, not run (key returned 401); S4 not run |
 | E2 | Regression power (detection power and false alarms vs trial count) | working | `make reproduce TARGET=E2` | byte-identical report (same SHA256) from 4000 saved decisions; ICC≈0.16; external benchmark not run |
 | E3 | Transfer (harness tuned on A run on B; component ablation) | working | `make reproduce TARGET=E3` | held-out advantage 0.162 on model-a, retained 80% on model-b; ablation table; byte-identical report |
 | E4 | Evolution (human vs optimizer vs random edits under equal budget) | working | `make reproduce TARGET=E4` | optimizer held-out gain 0.162 vs random 0.118, gap 0, prediction hit rate 100%; byte-identical report |
